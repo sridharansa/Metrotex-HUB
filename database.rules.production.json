@@ -1,0 +1,35 @@
+{
+  "rules": {
+    "metrotex": {
+      "inventory": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+        ".indexOn": ["id", "category", "available"],
+        "$toolId": {
+          ".validate": "newData.hasChildren(['id', 'name', 'category', 'stock', 'available', 'desc']) && newData.child('id').isString() && newData.child('name').isString() && newData.child('category').isString() && newData.child('stock').isNumber() && newData.child('available').isNumber() && newData.child('desc').isString()"
+        }
+      },
+      "requests": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".indexOn": ["username", "status", "date"],
+        "$requestId": {
+          ".read": "auth != null && (data.child('username').val() === auth.token.email.replace('@metrotex.com', '') || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+          ".write": "auth != null && (!data.exists() || data.child('username').val() === auth.token.email.replace('@metrotex.com', '') || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+          ".validate": "newData.hasChildren(['id', 'username', 'name', 'items', 'status', 'date']) && newData.child('id').isString() && newData.child('username').isString() && newData.child('status').isString()"
+        }
+      },
+      "users": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['username', 'role', 'name'])"
+        }
+      },
+      "currentUser": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+═══════════════════════════════════════════════════════════════
+         WHERE TO UPDATE FIREBASE CONFIG IN index.html
+═══════════════════════════════════════════════════════════════
+
+📍 LOCATION: Line ~265 in index.html
+
+🔍 HOW TO FIND IT:
+   1. Open index.html in any text editor
+   2. Press Ctrl + F (Find)
+   3. Search for: firebaseConfig
+   4. You'll find this section:
+
+╔═══════════════════════════════════════════════════════════════╗
+║                   CURRENT CODE (DEMO)                          ║
+╚═══════════════════════════════════════════════════════════════╝
+
+  <script type="module">
+    // Firebase configuration
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import { getDatabase, ref, set, get, update, push, onValue } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDEMOKEY123456789",  ← REPLACE THIS
+      authDomain: "metrotex-hub.firebaseapp.com",
+      databaseURL: "https://metrotex-hub-default-rtdb.firebaseio.com",
+      projectId: "metrotex-hub",
+      storageBucket: "metrotex-hub.appspot.com",
+      messagingSenderId: "123456789",
+      appId: "1:123456789:web:abc123def456"
+    };
+
+╔═══════════════════════════════════════════════════════════════╗
+║              REPLACE WITH YOUR ACTUAL CONFIG                   ║
+╚═══════════════════════════════════════════════════════════════╝
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAbc123...",  ← YOUR API KEY HERE
+      authDomain: "your-project.firebaseapp.com",
+      databaseURL: "https://your-project-default-rtdb.firebaseio.com",
+      projectId: "your-project-id",
+      storageBucket: "your-project.appspot.com",
+      messagingSenderId: "YOUR_NUMBER",
+      appId: "YOUR_APP_ID"
+    };
+
+═══════════════════════════════════════════════════════════════
+
+📝 EXAMPLE WITH REAL VALUES:
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz1234567",
+      authDomain: "metrotex-hub-a1b2c.firebaseapp.com",
+      databaseURL: "https://metrotex-hub-a1b2c-default-rtdb.firebaseio.com",
+      projectId: "metrotex-hub-a1b2c",
+      storageBucket: "metrotex-hub-a1b2c.appspot.com",
+      messagingSenderId: "123456789012",
+      appId: "1:123456789012:web:abc123def456ghi789"
+    };
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT NOTES:
+
+1. Keep ALL the import statements - DON'T DELETE THEM!
+2. Only replace the firebaseConfig object values
+3. Keep all the quotes and commas
+4. Make sure databaseURL ends with .firebaseio.com
+5. Save the file after making changes
+
+═══════════════════════════════════════════════════════════════
+
+✅ HOW TO GET YOUR CONFIG:
+
+Step 1: Go to https://console.firebase.google.com/
+Step 2: Select your project
+Step 3: Click ⚙️ (Settings) → Project settings
+Step 4: Scroll down to "Your apps" section
+Step 5: Click on your web app (or add new web app)
+Step 6: Copy the firebaseConfig object
+Step 7: Paste it into index.html (replacing the demo config)
+
+═══════════════════════════════════════════════════════════════
+
+🎯 QUICK TEST:
+
+After updating:
+1. Save index.html
+2. Open in browser
+3. Press F12 (Developer Console)
+4. Look for: "Firebase initialized" ✅
+5. If you see errors, check your config again
+
+═══════════════════════════════════════════════════════════════
+
+❓ NEED HELP?
+
+See QUICK_START.md for step-by-step instructions
+See FIREBASE_SETUP_GUIDE.md for detailed setup
+
+═══════════════════════════════════════════════════════════════

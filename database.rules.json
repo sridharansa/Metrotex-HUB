@@ -1,0 +1,26 @@
+{
+  "rules": {
+    "metrotex": {
+      "inventory": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": ["id", "category", "available"],
+        "$toolId": {
+          ".validate": "newData.hasChildren(['id', 'name', 'category', 'stock', 'available', 'desc'])"
+        }
+      },
+      "requests": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": ["username", "status", "date"],
+        "$requestId": {
+          ".validate": "newData.hasChildren(['id', 'username', 'name', 'items', 'status', 'date'])"
+        }
+      },
+      "currentUser": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetroTex Hub - Tool Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+    <div class="floating-shape shape-4"></div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="page active">
+    <div class="login-container fade-in">
+      <div class="login-box">
+        <div class="logo-section">
+          <img src="logo.png" alt="MetroTex" class="logo-img pulse">
+          <h1 class="brand-name slide-up">METROTEX HUB</h1>
+          <p class="brand-tagline slide-up-delay">Tool Management System</p>
+        </div>
+
+        <div class="login-tabs slide-up-delay-2">
+          <button class="tab-btn active" id="employee-tab" onclick="switchTab('employee')">
+            <span>👤</span> Employee Login
+          </button>
+          <button class="tab-btn" id="admin-tab" onclick="switchTab('admin')">
+            <span>🔐</span> Admin Login
+          </button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="slide-up-delay-3">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" class="form-input" placeholder="Enter username" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" class="form-input" placeholder="Enter password" required>
+          </div>
+
+          <button type="submit" class="btn-login">
+            <span class="btn-text">Login</span>
+            <span class="btn-icon">→</span>
+          </button>
+        </form>
+
+        <div class="demo-creds slide-up-delay-4">
+          <p>Quick Demo Access:</p>
+          <div class="demo-btns">
+            <button onclick="fillDemo('employee')" class="demo-btn">
+              <span>👤</span> Employee Demo
+            </button>
+            <button onclick="fillDemo('admin')" class="demo-btn">
+              <span>🔐</span> Admin Demo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPLOYEE DASHBOARD -->
+  <div id="employee-page" class="page">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo-header">
+          <img src="logo.png" alt="M" class="logo-small">
+          <span class="header-title">METROTEX HUB</span>
+        </div>
+        <div class="header-right">
+          <div class="user-info">
+            <div class="user-avatar">
+              <span id="employee-initial">E</span>
+            </div>
+            <span id="employee-name">Employee</span>
+          </div>
+          <button class="btn-logout" onclick="logout()">
+            <span>Logout</span>
+            <span class="logout-icon">⎋</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="page-header fade-in">
+        <h2>Employee Portal</h2>
+        <p>Request and manage tools efficiently</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box card-hover" data-stat="total">
+          <div class="stat-icon">📋</div>
+          <div class="stat-number" id="emp-total">0</div>
+          <div class="stat-label">Total Requests</div>
+        </div>
+        <div class="stat-box card-hover" data-stat="pending">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-number" id="emp-pending">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-box card-hover" data-stat="approved">
+          <div class="stat-icon">✓</div>
+          <div class="stat-number" id="emp-approved">0</div>
+          <div class="stat-label">Approved</div>
+        </div>
+        <div class="stat-box card-hover" data-stat="completed">
+          <div class="stat-icon">✔</div>
+          <div class="stat-number" id="emp-completed">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="catalog-section card-fade-in">
+          <div class="section-header">
+            <h3>🔧 Tool Catalog</h3>
+            <div class="search-wrapper">
+              <input type="text" id="search-input" class="search-input" placeholder="Search tools..." oninput="filterCatalog()">
+              <span class="search-icon">🔍</span>
+            </div>
+          </div>
+
+          <div class="category-tabs">
+            <button class="cat-btn active" onclick="setCategory('all', this)">All Tools</button>
+            <button class="cat-btn" onclick="setCategory('Power Tools', this)">⚡ Power</button>
+            <button class="cat-btn" onclick="setCategory('Hand Tools', this)">🔨 Hand</button>
+            <button class="cat-btn" onclick="setCategory('Measurement', this)">📏 Measure</button>
+            <button class="cat-btn" onclick="setCategory('Safety', this)">🛡️ Safety</button>
+          </div>
+
+          <div class="tools-grid" id="tools-grid">
+            <!-- Tools populated by JS -->
+          </div>
+        </div>
+
+        <div class="sidebar">
+          <div class="cart-section card-fade-in-delay">
+            <h3>🛒 Request Cart <span class="cart-count" id="cart-count">0</span></h3>
+            <div class="cart-items" id="cart-items">
+              <div class="empty-state">
+                <div class="empty-icon">🛒</div>
+                <p>Cart is empty</p>
+              </div>
+            </div>
+            <div id="cart-actions" style="display: none;">
+              <textarea id="cart-notes" class="form-input" placeholder="Add notes (optional)" rows="2"></textarea>
+              <button class="btn-submit" onclick="submitRequest()">
+                <span>Submit Request</span>
+                <span class="submit-icon">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="requests-section card-fade-in-delay-2">
+            <h3>📜 My Requests</h3>
+            <div class="requests-list" id="emp-requests">
+              <div class="empty-state">
+                <div class="empty-icon">📜</div>
+                <p>No requests yet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="admin-page" class="page">
+    <header class="header admin-header">
+      <div class="header-content">
+        <div class="logo-header">
+          <img src="logo.png" alt="M" class="logo-small">
+          <span class="header-title">METROTEX HUB - ADMIN</span>
+        </div>
+        <div class="header-right">
+          <div class="user-info">
+            <div class="user-avatar admin-avatar">
+              <span>A</span>
+            </div>
+            <span>Administrator</span>
+          </div>
+          <button class="btn-logout" onclick="logout()">
+            <span>Logout</span>
+            <span class="logout-icon">⎋</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="page-header fade-in">
+        <h2>Admin Dashboard</h2>
+        <p>Manage requests and inventory</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box admin-stat card-hover">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-number" id="admin-pending">0</div>
+          <div class="stat-label">Pending Requests</div>
+        </div>
+        <div class="stat-box admin-stat card-hover">
+          <div class="stat-icon">🔧</div>
+          <div class="stat-number" id="admin-tools">0</div>
+          <div class="stat-label">Total Tools</div>
+        </div>
+        <div class="stat-box admin-stat card-hover">
+          <div class="stat-icon">📦</div>
+          <div class="stat-number" id="admin-stock">0</div>
+          <div class="stat-label">Out of Stock</div>
+        </div>
+        <div class="stat-box admin-stat card-hover">
+          <div class="stat-icon">✅</div>
+          <div class="stat-number" id="admin-issued">0</div>
+          <div class="stat-label">Issued</div>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="requests-panel card-fade-in">
+          <h3>📋 Employee Requests</h3>
+          <div class="table-container">
+            <table class="requests-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Employee</th>
+                  <th>Tools</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-requests-table">
+                <tr>
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <div class="empty-icon">📋</div>
+                      <p>No requests</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="inventory-panel card-fade-in-delay">
+          <div class="panel-header">
+            <h3>📦 Inventory</h3>
+            <button class="btn-add" onclick="openAddTool()">
+              <span>+</span>
+              <span>Add Tool</span>
+            </button>
+          </div>
+          <div class="inventory-list" id="inventory-list">
+            <!-- Inventory populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TOOL MODAL -->
+  <div id="add-tool-modal" class="modal">
+    <div class="modal-backdrop" onclick="closeAddTool()"></div>
+    <div class="modal-content scale-in">
+      <div class="modal-header">
+        <h3>➕ Add New Tool</h3>
+        <button class="modal-close" onclick="closeAddTool()">&times;</button>
+      </div>
+      <form onsubmit="addNewTool(event)">
+        <div class="form-group">
+          <label>Tool Name</label>
+          <input type="text" id="tool-name" class="form-input" placeholder="e.g., DeWalt Cordless Drill" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="tool-category" class="form-input" required>
+              <option>Power Tools</option>
+              <option>Hand Tools</option>
+              <option>Measurement</option>
+              <option>Safety</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="tool-stock" class="form-input" min="1" value="5" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="tool-desc" class="form-input" placeholder="Brief description of the tool..." rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <span>Add Tool</span>
+          <span class="submit-icon">✓</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOADING SPINNER -->
+  <div id="loading" class="loading-overlay" style="display: none;">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase Config - DISABLED FOR NOW (Using localStorage) -->
+  <script>
+    // Firebase is optional - app works with localStorage
+    console.log('Running in localStorage mode - Firebase disabled');
+    
+    // You can enable Firebase later by replacing this section with your config
+    // See QUICK_START.md for instructions
+  </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyA96sBZ-Dc2urbYz8JIsFptetgxMtAmnuk",
+    authDomain: "metrotex-aff01.firebaseapp.com",
+    projectId: "metrotex-aff01",
+    storageBucket: "metrotex-aff01.firebasestorage.app",
+    messagingSenderId: "489668769362",
+    appId: "1:489668769362:web:73ed11a49c8cbbea2f518b",
+    measurementId: "G-0771THV06E"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+  <script src="app.js"></script>
+</body>
+</html>
